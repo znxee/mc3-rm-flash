@@ -1,0 +1,10 @@
+__pycache__/
+build/
+native/
+out/
+runs/
+hostfs/
+player/src/image.ld
+*.pck
+*.swf
+*.ELF

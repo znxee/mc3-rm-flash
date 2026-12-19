@@ -1,0 +1,60 @@
+--- a/vip2_runtime.S
++++ b/vip2_runtime.S
+@@ -309,3 +309,45 @@
+ garage_alloc_ready:
+     j       0x004bd508
+     nop
++
++    # The chosen car has the model of the car in the current slot. With 32 MB
++    # that car may already be gone: then load it, instead of cancelling.
++    .org 0x540
++garage_same:
++    lui     $t0, 0x005b
++    lw      $t1, -0x7640($t0)
++    li      $t2, 0x3c040800
++    beq     $t1, $t2, garage_same_native
++    lw      $a1, 0x72c($s2)
++    sll     $t0, $a1, 2
++    addu    $t0, $t0, $s2
++    lw      $t0, 0x714($t0)
++    bnez    $t0, garage_same_native
++    lw      $t0, 0x734($s2)         # states 2 to 4: the change is under way
++    addiu   $t0, $t0, -2
++    sltiu   $t0, $t0, 3
++    beqz    $t0, garage_same_native
++    nop
++    li      $t0, 0x3e9eb852         # 0.31: time for the load to start
++    sw      $t0, 0x7c8($s2)
++    j       0x003335a0
++    move    $a2, $s0
++garage_same_native:
++    j       garage_cancel
++    nop
++
++    # The same at the end of the change: an empty slot cannot be shown again.
++    .org 0x598
++garage_reuse:
++    bne     $s1, $v0, garage_reuse_load
++    lw      $t0, 0x72c($s2)
++    sll     $t0, $t0, 2
++    addu    $t0, $t0, $s2
++    lw      $t0, 0x714($t0)
++    beqz    $t0, garage_reuse_load
++    nop
++    j       0x003338a4
++    nop
++garage_reuse_load:
++    j       0x00333894
++    nop
+--- a/build_vip2_image.py
++++ b/build_vip2_image.py
+@@ -115,7 +115,8 @@
+             (0x337F94, 0x8C440004, 0),
+             (0x337F58, 0x0C0C9920, 0x0C000000 | ((AUX_END + 0x1C0) >> 2)),
+             (0x3335A8, 0x0C1C9D16, 0x0C000000 | ((AUX_END + 0x200) >> 2)),
+-            (0x333598, 0x10000005, 0x08000000 | ((AUX_END + 0x290) >> 2)),
++            (0x333598, 0x10000005, 0x08000000 | ((AUX_END + 0x540) >> 2)),
++            (0x33388C, 0x12220005, 0x08000000 | ((AUX_END + 0x598) >> 2)),
+             (0x33840C, 0x0C0C9702, 0x0C000000 | ((AUX_END + 0x2C0) >> 2)),
+             (0x325874, 0x0C0C9786, 0x0C000000 | ((AUX_END + 0x310) >> 2)),
+             (0x338960, 0x0C0C8FF2, 0x0C000000 | ((AUX_END + 0x390) >> 2)),
