@@ -14,6 +14,8 @@ fewer to draw.
 |---|---|
 | PC comparison of all 1,224 movies: picture, sounds and variables, with invented inputs | 1,220 identical; in 4 the original player itself crashed |
 | PCSX2, side by side with the original player | garage, rims, body and parts shops, race, career, race editor, Tokyo, split screen |
+| PCSX2 with 128 MB of RAM | this player: garage, buying rims, four races in a row, no crash |
+| Other Flash files in the test installation | none outside `ASSETS/flash`; the player refused no file in any test |
 | LAN and online sessions, a real console | **not tested** |
 
 The player only fits SLUS-21355. It checks one instruction of the game and does nothing on another version.

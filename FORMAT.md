@@ -75,7 +75,7 @@ the original number of actions in scripts that can get there; the converter cuts
 | `sh player/build.sh test` | build the player for the PC comparison |
 | `sh player/build.sh mod` | build `out/UINATIVE.MOD` |
 | `python compare/corpus.py FRAMES SEED [name...]` | play the original and the native version side by side on the PC; compare picture, sounds and variables |
-| `python emulator/run_game.py NAME original\|native ROUTE` | drive the private PCSX2 clone; routes `boot garage cars hasty back lancer body parts shops rims ring race next hud career net editor two`; `UI_MOVIE=FILE` uses another 350Z movie. `UI_BOOT=hud=1` adds a boot option, `UI_WITHOUT=FLOG.MOD` leaves mods out, `UI_EXTRA=FILE` adds one, `UI_SPEED=0.5` slows the emulator so that both players keep the same pace. Do not run the comparison meanwhile: the clone's movies are replaced |
+| `python emulator/run_game.py NAME original\|native ROUTE` | drive the private PCSX2 clone; routes `boot garage cars hasty back lancer body parts shops rims ring race next hud career net editor two`; `UI_MOVIE=FILE` uses another 350Z movie. `UI_BOOT=hud=1` adds a boot option, `UI_WITHOUT=FLOG.MOD` leaves mods out, `UI_EXTRA=FILE` adds one, `UI_128MB=1` gives the console 128 MB, `UI_SPEED=0.5` slows the emulator so that both players keep the same pace. Do not run the comparison meanwhile: the clone's movies are replaced |
 
 The comparison runs the game's own code in an R5900 interpreter. It does not cover pad reading, texture loading or
 speed; those need the emulator.
@@ -116,7 +116,7 @@ Neither needs this player: the original one has both. They show when the car is 
    Its single-slot garage, used with 32 MB, frees the old car before the new one is loaded, but the slot keeps the old car's name. The game compares
    that name with the chosen car's; when they match, it shows the slot again without loading (0x333598, 0x33388C), and the slot is empty. Two cars of the same
    model in the garage are enough. With the patch, an empty slot is loaded. Both players crashed without it and passed the same steps with it. The patch
-   leaves the two-slot garage (128 MB) on its old path; that was not run.
+   leaves the two-slot garage (128 MB) on its old path; the same steps ran there without a crash.
 2. The tail of a car file does not arrive. The game ignores the result of the read and uses what is there: `TLB Miss` at 0x2A82A8, 0x2A9CC8 or 0x2AD148.
    The reads return -9 (bad file number) although no close was recorded. Cause unknown, not fixed. It was seen in 6 of 20 quick-change runs of this player and
    in 1 of 12 of the original, so it may be more frequent here. The last 12 of them, 6 with each player, had none. `emulator/readlog.cpp` records opens, closes and failed reads.

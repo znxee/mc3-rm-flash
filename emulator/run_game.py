@@ -8,6 +8,7 @@ run=r/'runs'/name;run.mkdir(parents=True);profile=run/'profile';old=Path(os.envi
 shutil.copytree(old,profile,ignore=shutil.ignore_patterns('snaps','sstates','screenshots'))
 ini=profile/'PCSX2/inis/PCSX2.ini';ini.write_text(ini.read_text(encoding='utf-8-sig').replace(str(old).replace('\\','/'),profile.as_posix()).replace('EthEnable = true','EthEnable = false'))
 if os.environ.get('UI_SPEED'): ini.write_text(__import__('re').sub(r'(?m)^NominalScalar = .*$','NominalScalar = '+os.environ['UI_SPEED'],ini.read_text())) # slow enough for both players to keep the same pace
+if os.environ.get('UI_128MB'): t=ini.read_text();assert 'ExtraMemory = false' in t;ini.write_text(t.replace('ExtraMemory = false','ExtraMemory = true')) # the RAM of a development console
 # no run may reach a network: the clone's adapter is real and its save holds a login
 assert 'EthEnable = true' not in ini.read_text()
 garage=json.loads(Path(os.environ['GARAGE_STEPS']).read_text())
