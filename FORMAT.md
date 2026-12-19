@@ -117,6 +117,8 @@ Neither needs this player: the original one has both. They show when the car is 
    that name with the chosen car's; when they match, it shows the slot again without loading (0x333598, 0x33388C), and the slot is empty. Two cars of the same
    model in the garage are enough. With the patch, an empty slot is loaded. Both players crashed without it and passed the same steps with it. The patch
    leaves the two-slot garage (128 MB) on its old path; the same steps ran there without a crash.
-2. The tail of a car file does not arrive. The game ignores the result of the read and uses what is there: `TLB Miss` at 0x2A82A8, 0x2A9CC8 or 0x2AD148.
-   The reads return -9 (bad file number) although no close was recorded. Cause unknown, not fixed. It was seen in 6 of 20 quick-change runs of this player and
-   in 1 of 12 of the original, so it may be more frequent here. The last 12 of them, 6 with each player, had none. `emulator/readlog.cpp` records opens, closes and failed reads.
+2. The tail of a car file did not arrive. The game ignores the result of the read and uses what is there: `TLB Miss` at 0x2A82A8, 0x2A9CC8, 0x2AD148 or
+   0x42E760. The reads return -9 (bad file number). Cause: the music module, `SYSTEM/AUDVAG.IRX`, closes a file twice. At the end of a music file it closes
+   it (0x4AE4) but keeps the number, and closes that number again when the slot is released (0x3180). By then the number can belong to a game file.
+   Only music in loose files (HostFS) does this. `audio_fix/fix_audvag.py` changes two instructions: the slot keeps 0x7FFF, a number no file has.
+   In 2 measured runs of the original module, 43 of 180 game files shared a number with the music; in 3 runs of the fixed one, 0 of 358, and no crash.

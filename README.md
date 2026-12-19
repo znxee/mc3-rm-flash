@@ -30,6 +30,7 @@ The player only fits SLUS-21355. It checks one instruction of the game and does 
 | `research/` | statistics and listings of the original movies |
 | `emulator/` | the PCSX2 test scripts, for reference (see below) |
 | `garage_slot/` | a fix for the 32 MB single-slot garage of `VIP2CORE.MOD`, found during these tests |
+| `audio_fix/` | a fix for `SYSTEM/AUDVAG.IRX`, which closed finished music files twice and broke other reads (`python audio_fix/fix_audvag.py IN OUT`) |
 | `FORMAT.md` | file format, script operations, module, known crashes |
 
 ## What you need
