@@ -50,7 +50,7 @@ static void __attribute__((noinline)) run(const u16 *pc,Inst *self){
     Var values[VALUES_MAX];vmTop=values;vmEnd=values+VALUES_MAX;execute(pc,self);vmTop=vmEnd=0;}
 static void __attribute__((noinline)) execute(const u16 *pc,Inst *self){
     if(depthOfRun>=12)return;
-    Var *const stack=vmTop,*sp=stack+3,*const limit=vmEnd-4;if(stack+16>limit)return;++depthOfRun;const u32 *strings=(const u32*)(S->base+S->file->strings);u32 g=self->gen;int left=9999; // actions this run may still do, as in the original player; uic.py charges them with COUNT
+    Var *const stack=vmTop,*sp=stack+3,*const limit=vmEnd-4;if(stack+16>limit)return;++depthOfRun;const u32 *strings=(const u32*)(S->base+S->file->strings);u32 g=self->gen;int left=65535; // actions this run may still do, as in the original player; uic.py charges them with COUNT
     stack[0]=stack[1]=stack[2]=stack[3]=UNDEFINED;
 #define STR(n) ((const char*)(S->base+strings[n]))
 #define TO(v,ty,field) (sp->field=(v),sp->t=(ty))

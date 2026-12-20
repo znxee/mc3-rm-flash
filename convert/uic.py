@@ -18,7 +18,7 @@ OPS=['END','PUSHS','PUSHI','PUSHL','PUSHF','PUSHB','PUSHO','GETV','GETVD','SETV'
  'CALL','CALLD','NEW','ADD2','ADD','SUB','MUL','DIV','MOD','INC','DEC','AND','OR','NOT','BAND','BOR','BXOR','SHL','SHR','USHR','EQ','EQS','LT','LT2','LTS','EQ2','GT2',
  'CAT','LEN','SUBSTR','INT','RANDOM','CHR','ORD','TIME','TYPEOF','DUP','SWAP','POP','JMP','JT','JF','GOTO','NEXT','PREV','PLAY','STOP',
  'EQSC','JEQSC','JNESC','EQ2I','JEQ2I','JNE2I','LT2I','GT2I','JGSNE','JGINE','COUNT']
-LIMIT=9999 # the original player silently ends a script after this many actions, and some screens depend on it (the rim lists)
+LIMIT=65535 # the old player silently ends a script after 9999 actions; VIP2CORE.MOD raises that to 65535, and the rim lists need it
 EFFECTS={'GETV','GETVD','SETV','SETVD','SETM','SETMD','SETG','SETR','SETT','CALL','CALLD','NEW','RANDOM','GOTO','NEXT','PREV','PLAY','STOP'}
 O={n:i for i,n in enumerate(OPS)}
 SIMPLE={0x0A:'ADD',0x0B:'SUB',0x0C:'MUL',0x0D:'DIV',0x0E:'EQ',0x0F:'LT',0x10:'AND',0x11:'OR',0x12:'NOT',0x13:'EQS',0x14:'LEN',0x31:'LEN',0x15:'SUBSTR',0x35:'SUBSTR',

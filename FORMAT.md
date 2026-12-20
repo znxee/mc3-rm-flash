@@ -64,7 +64,8 @@ A frame is a list of 16-bit words. The first word has bit 0 for "something chang
 16-bit words; the low byte is the operation (`OPS` in `uic.py`, the enum in `player/src/script.inc`; same order). The high
 byte holds a small operand. `python convert/uic.py dis FILE` lists them.
 
-The original player ends a script after 9,999 actions, without a word, and the rim lists depend on it. `COUNT` charges
+The original player ends a script after 9,999 actions, without a word. `VIP2CORE.MOD` raises that to 65,535 (0x2117BC): the script of
+a car movie with 139 rims has 16,645 actions, and cut at 9,999 it leaves `RimsNames` unfinished, so every rim reads "none". The limit here is 65,535. `COUNT` charges
 the original number of actions in scripts that can get there; the converter cuts straight scripts itself.
 
 ## Tools
